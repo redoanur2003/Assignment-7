@@ -1,10 +1,12 @@
+import NavBar from "./NavBar/NavBar"
 
 function App() {
 
 
   return (
     <>
-      <p>Hello to Bangladesh</p>
+      {/* nav bar */}
+      <NavBar></NavBar>
     </>
   )
 }
