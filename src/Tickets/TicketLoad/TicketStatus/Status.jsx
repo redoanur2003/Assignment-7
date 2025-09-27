@@ -3,12 +3,18 @@ import { toast } from 'react-toastify';
 
 const Status = ({ countP, countR, setCountR, handleResolvedClick }) => {
     const removeTask = (data) => {
-        toast("Complete...")
+        toast("Remove from the ticket list...")
         const newR = [...countR, data];
         setCountR(newR)
         handleResolvedClick(data)
         // const remove = document.getElementById(data.id)
         // console.log(remove);
+    }
+    const handleRemoveClick = (dataR) => {
+        toast("Complete and remove the Resolved list...")
+        const prog = countP.filter(info => info !== dataR);
+        setCountR(prog)
+
     }
     return (
         <div>
@@ -42,7 +48,7 @@ const Status = ({ countP, countR, setCountR, handleResolvedClick }) => {
                                     <h4 className='font-bold'>{data.title}</h4>
                                     <div className='flex justify-between'>
                                         <h4 className='font-bold'>Complete</h4>
-                                        <p className='font-bold'>Done</p>
+                                        <p className='font-bold bg-yellow-400' onClick={() => handleRemoveClick(data)}>Done</p>
 
                                     </div>
                                 </div>

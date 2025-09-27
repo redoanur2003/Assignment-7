@@ -6,9 +6,14 @@ import { toast } from 'react-toastify';
 const TicketLoad = ({ ticket, countP, setCountP, countR, setRemoveTicketData, removeTicketData, setCountR, setAvailableTicket, availableTicket }) => {
     const data = use(ticket);
     const handleProgressClick = (dataP) => {
-        toast("Adding at task.....")
-        const newP = [...countP, dataP];
-        setCountP(newP)
+        if (!(countP.find(info => info.id === dataP.id))) {
+            toast("Adding at task.....")
+            const newP = [...countP, dataP];
+            setCountP(newP)
+        }
+        else {
+            toast("Already add at task.....")
+        }
     }
     // let removeTicketData;
     const handleResolvedClick = (dataR) => {
