@@ -3,11 +3,11 @@ import dotImg from './Ellipse 22.png'
 import dotImg2 from './Ellipse 23.png'
 import dateImg from './ri_calendar-line.png'
 import './Ticket.css'
+const Ticket = ({ info, handleProgressClick }) => {
 
-const Ticket = ({ info }) => {
     return (
-        <section>
-            <div className={`bg-white shadow-xl p-4 h-auto mt-1 rounded-2xl`}>
+        <section onClick={() => handleProgressClick(info)}>
+            <div id={info.id} className={`bg-white shadow-xl p-4 h-auto mt-1 rounded-2xl`}>
                 <div className={`flex justify-between w-auto`}>
                     <h4 className='font-bold'>{info.title}</h4>
                     {info.status === "Open" ? <p className={`px-3 py-1 bg-green-300 flex rounded-full`} >

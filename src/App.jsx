@@ -1,28 +1,40 @@
 import Banner from "./Banner/Banner"
+import React, { useState } from 'react';
 import NavBar from "./NavBar/NavBar"
-import TicketGet from '../public/ticketData.json'
 import { Suspense } from "react";
 import TicketLoad from "./Tickets/TicketLoad/TicketLoad";
 import Footer from "./Footer/Footer";
+import { ToastContainer } from 'react-toastify';
 
 
+const ticket = fetch("ticketData.json")
+  .then(res => res.json());
 function App() {
-  const ticket = fetch("ticketData.json")
-    .then(res => res.json());
+
+  const [countP, setCountP] = useState([]);
+  const [countR, setCountR] = useState([]);
+  const [availableTicket, setAvailableTicket] = useState([]);
+  const [removeTicketData, setRemoveTicketData] = useState({});
+
 
   return (
     <>
       {/* nav bar */}
       <NavBar></NavBar>
       {/* Banner */}
-      <Banner></Banner>
+      <Banner countP={countP} countR={countR} ></Banner>
+
       {/* Ticket load */}
       <Suspense fallback={"Waiting for ticket data......."}>
-        <TicketLoad ticket={ticket} ></TicketLoad>
+        <TicketLoad countP={countP} setCountP={setCountP} countR={countR} setCountR={setCountR}
+          ticket={ticket} availableTicket={availableTicket} setAvailableTicket={setAvailableTicket}
+          removeTicketData={removeTicketData} setRemoveTicketData={setRemoveTicketData} ></TicketLoad>
       </Suspense>
 
       {/* Footer */}
       <Footer></Footer>
+      <ToastContainer />
+
     </>
   )
 }

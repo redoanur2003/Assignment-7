@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
 import './Banner.css'
 import bgImg from '../assets/vector1.png'
+import TicketLoad from '../Tickets/TicketLoad/TicketLoad';
 
-const Banner = () => {
-    const [countP, setCountP] = useState([]);
-    const [countR, setCountR] = useState([]);
+const Banner = ({ countP, countR }) => {
+
     return (
         <section className={`flex1 p-8 gap-12 md:flex justify-between w-full`}>
             <div className={`bg-1 rounded-xl w-auto mt-4 text-white md:w-3xl h-60 flex`}>

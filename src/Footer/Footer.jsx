@@ -40,6 +40,11 @@ const Footer = () => {
                     <a className="link link-hover flex"> <img className='mr-4' src={mail} alt="" />support@cst.com</a>
                 </div>
             </footer>
+            <footer className="footer md:footer-horizontal footer-center bg-black text-base-content p-4">
+                <aside>
+                    <p>Copyright © {new Date().getFullYear()} - All right reserved by ACME Industries Ltd</p>
+                </aside>
+            </footer>
         </div>
     );
 };
