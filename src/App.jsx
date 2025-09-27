@@ -1,3 +1,4 @@
+import Banner from "./Banner/Banner"
 import NavBar from "./NavBar/NavBar"
 
 function App() {
@@ -7,6 +8,8 @@ function App() {
     <>
       {/* nav bar */}
       <NavBar></NavBar>
+      {/* Banner */}
+      <Banner></Banner>
     </>
   )
 }

@@ -3,7 +3,7 @@ import './Nav.css'
 const NavBar = () => {
     return (
         <section>
-            <div className="navbar bg-white shadow flex">
+            <div className={`navbar bg-white shadow flex`}>
                 <div className="navbar-start">
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="btn btn-ghost md:hidden">
