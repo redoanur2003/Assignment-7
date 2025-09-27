@@ -3,6 +3,8 @@ import NavBar from "./NavBar/NavBar"
 import TicketGet from '../public/ticketData.json'
 import { Suspense } from "react";
 import TicketLoad from "./Tickets/TicketLoad/TicketLoad";
+import Footer from "./Footer/Footer";
+
 
 function App() {
   const ticket = fetch("ticketData.json")
@@ -18,6 +20,9 @@ function App() {
       <Suspense fallback={"Waiting for ticket data......."}>
         <TicketLoad ticket={ticket} ></TicketLoad>
       </Suspense>
+
+      {/* Footer */}
+      <Footer></Footer>
     </>
   )
 }
